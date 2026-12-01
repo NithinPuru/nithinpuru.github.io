@@ -65,8 +65,9 @@ jobs:
           # Copy the deployed snapshots; refetch on schedule, or if the copy failed.
           # Catch-up: GitHub delays or drops many scheduled runs (the 3-hourly refresh
           # has come 6 to 16 h apart), so any deploy refetches a copy 6 h old or more,
-          # which keeps the smoke test's 12 h limit. A failed catch-up keeps the copy
-          # and never blocks the deploy (the smoke test then reports the stale data).
+          # which keeps the smoke test's 12 h limit. A catch-up that fails or runs over
+          # 25 min (refreshes have taken 4 to 26 min) restores the copy and never blocks
+          # the deploy; the smoke test then reports the stale data.
           if [ "$REFRESH" = true ] || ! python research-radar/fetch.py --seed-only; then
             pip install -r research-radar/requirements.txt
             python research-radar/fetch.py --seed
@@ -74,8 +75,13 @@ jobs:
             AGE=$(python -c 'import datetime as d, json; g = json.load(open("public/research-radar/data/index.json"))["generated_at"]; print(int((d.datetime.now(d.timezone.utc) - d.datetime.fromisoformat(g.replace("Z", "+00:00"))).total_seconds() // 3600))' || echo 99)
             if [ "$AGE" -ge 6 ]; then
               echo "Research Radar: the deployed snapshot is $AGE h old, refetching"
-              { pip install -r research-radar/requirements.txt && python research-radar/fetch.py; } \
-                || echo "::warning::Research Radar catch-up refetch failed; deploying the $AGE h old copy"
+              cp -r public/research-radar/data "$RUNNER_TEMP/radar-copy"
+              if ! { pip install -r research-radar/requirements.txt \
+                     && timeout -k 60s -s INT 25m python research-radar/fetch.py; }; then
+                rm -rf public/research-radar/data
+                cp -r "$RUNNER_TEMP/radar-copy" public/research-radar/data
+                echo "::warning::Research Radar catch-up refetch failed or ran over 25 min; deploying the $AGE h old copy"
+              fi
             fi
           fi
 
