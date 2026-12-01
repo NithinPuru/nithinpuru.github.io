@@ -63,9 +63,20 @@ jobs:
           RADAR_EXPLAINERS: ${{ vars.RADAR_EXPLAINERS }}   # "1" enables precomputed explainers
         run: |
           # Copy the deployed snapshots; refetch on schedule, or if the copy failed.
+          # Catch-up: GitHub delays or drops many scheduled runs (the 3-hourly refresh
+          # has come 6 to 16 h apart), so any deploy refetches a copy 6 h old or more,
+          # which keeps the smoke test's 12 h limit. A failed catch-up keeps the copy
+          # and never blocks the deploy (the smoke test then reports the stale data).
           if [ "$REFRESH" = true ] || ! python research-radar/fetch.py --seed-only; then
             pip install -r research-radar/requirements.txt
             python research-radar/fetch.py --seed
+          else
+            AGE=$(python -c 'import datetime as d, json; g = json.load(open("public/research-radar/data/index.json"))["generated_at"]; print(int((d.datetime.now(d.timezone.utc) - d.datetime.fromisoformat(g.replace("Z", "+00:00"))).total_seconds() // 3600))' || echo 99)
+            if [ "$AGE" -ge 6 ]; then
+              echo "Research Radar: the deployed snapshot is $AGE h old, refetching"
+              { pip install -r research-radar/requirements.txt && python research-radar/fetch.py; } \
+                || echo "::warning::Research Radar catch-up refetch failed; deploying the $AGE h old copy"
+            fi
           fi
 
       - name: Setup Node

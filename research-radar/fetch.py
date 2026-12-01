@@ -10,7 +10,8 @@ and writes one snapshot per domain to public/research-radar/data/:
 The files are not committed: deploy.yml runs this on a schedule during the
 build, first seeding the data folder from the live site (--seed) so a failed
 source keeps its previous items. Ordinary deploys run `--seed-only`
-(also `npm run radar-data` for local development).
+(also `npm run radar-data` for local development) and run this again when
+the copied snapshot is 6 h old or more (GitHub delays or drops scheduled runs).
 
 Sources per domain (lists in research-radar/sources.json):
   arxiv    newest submissions in the domain's arXiv categories

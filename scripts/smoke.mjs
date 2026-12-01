@@ -103,7 +103,7 @@ if (qa) {
 const rr = await json("research-radar/data/index.json");
 if (rr) {
   if (hoursOld(rr.generated_at) > 12)
-    fail(`Research Radar: snapshot from ${rr.generated_at} is over 12 h old (scheduled deploy)`);
+    fail(`Research Radar: snapshot from ${rr.generated_at} is over 12 h old (deploy.yml refetch failed, see its "Research Radar snapshots" step)`);
   for (const [d, s] of Object.entries(rr.domains)) {
     const bad = Object.entries(s).filter(([k, v]) => k !== "papers" && v === "failed").map(([k]) => k);
     if (bad.length) warn(`Research Radar ${d}: sources failed: ${bad.join(", ")}`);
