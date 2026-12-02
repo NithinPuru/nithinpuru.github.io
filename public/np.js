@@ -91,34 +91,16 @@
     function measure() {
       var max = document.documentElement.scrollHeight - innerHeight;
       var pct = max > 0 ? Math.round((100 * scrollY) / max) : 100;
-      // Home page in side-by-side pages: depth = pages turned plus the share
-      // of the current page read.
-      var deck = document.documentElement.getAttribute("data-layout") === "deck" && document.querySelector("[data-deck]");
-      if (deck) {
-        var ps = deck.querySelectorAll(".panel"), i = Math.min(ps.length - 1, Math.round(deck.scrollLeft / (deck.clientWidth || 1)));
-        var pm = ps[i].scrollHeight - ps[i].clientHeight;
-        pct = Math.round((100 * (i + (pm > 0 ? ps[i].scrollTop / pm : 1))) / ps.length);
-      }
       if (pct > depth) depth = Math.min(100, pct);
     }
-    addEventListener("scroll", measure, { capture: true, passive: true });
+    addEventListener("scroll", measure, { passive: true });
     addEventListener("load", measure);
 
     // Sections read: ids of section[id] (else h2[id]) that crossed the middle of the screen,
     // and the engaged time each one held mid-screen (sampled every second; a heading's
-    // section runs to the next heading). On the home page's side-by-side pages (deck) all
-    // sections share one top, so there the page in view counts instead (its data-panel name).
-    var seen = [], parts = [], whole = false, dwell = {}, nDwell = 0, lastPage = "", prevId = "";
-    function deckPage() {
-      var deck = document.documentElement.getAttribute("data-layout") === "deck" && document.querySelector("[data-deck]");
-      if (!deck) return null;
-      var ps = deck.querySelectorAll(".panel");
-      var p = ps[Math.min(ps.length - 1, Math.round(deck.scrollLeft / (deck.clientWidth || 1)))];
-      return p ? p.getAttribute("data-panel") || (p.querySelector("section[id]") || {}).id || "" : "";
-    }
+    // section runs to the next heading).
+    var seen = [], parts = [], whole = false, dwell = {}, nDwell = 0;
     function current() {
-      var page = deckPage();
-      if (page !== null) return page;
       if (!parts.length) return "";
       var mid = innerHeight / 2, cur = null;
       for (var i = 0; i < parts.length && parts[i].getBoundingClientRect().top <= mid; i++) cur = parts[i];
@@ -130,12 +112,8 @@
       tickedAt = now;
       if (!engaged()) return;
       engagedMs += dt;
-      var id = current().slice(0, 40), deck = deckPage() !== null;
+      var id = current().slice(0, 40);
       if (!id) return;
-      // A page counts as turned to once it holds for two ticks (a jump slides past the pages between).
-      if (deck && id === prevId && id !== lastPage) { if (lastPage) step("page", id); lastPage = id; }
-      prevId = id;
-      if (deck && seen.indexOf(id) < 0 && seen.length < 40) seen.push(id);
       if (!(id in dwell)) { if (nDwell >= 40) return; nDwell++; dwell[id] = 0; }
       dwell[id] += dt;
     }
