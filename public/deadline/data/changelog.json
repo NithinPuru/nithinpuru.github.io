@@ -508,5 +508,15 @@
     "new": "2027-10-08",
     "message": "EuMIC 2027 end date announced: 08 Oct 2027.",
     "source": "https://www.eumw.eu/"
+  },
+  {
+    "date": "2026-12-11",
+    "edition": "icm-2027",
+    "kind": "new-edition",
+    "field": null,
+    "old": null,
+    "new": null,
+    "message": "Now tracking ICM 2027. Dates will appear once announced.",
+    "source": null
   }
 ]
