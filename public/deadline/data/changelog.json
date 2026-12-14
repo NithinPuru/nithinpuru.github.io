@@ -518,5 +518,15 @@
     "new": null,
     "message": "Now tracking ICM 2027. Dates will appear once announced.",
     "source": null
+  },
+  {
+    "date": "2026-12-14",
+    "edition": "ispsd-2027",
+    "kind": "extended",
+    "field": "deadline",
+    "old": "2026-12-16",
+    "new": "2026-12-23",
+    "message": "ISPSD 2027 deadline extended to 23 Dec 2026 (was 16 Dec).",
+    "source": "https://ispsd2027.com/"
   }
 ]
