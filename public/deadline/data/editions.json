@@ -13,7 +13,7 @@
     "url": "https://2027.ieee-aicas.org/",
     "source": "https://2027.ieee-aicas.org/",
     "confidence": "manual",
-    "last_checked": "2026-12-10T16:54:40+00:00",
+    "last_checked": "2026-12-18T08:21:01+00:00",
     "last_changed": "2026-11-03",
     "pinned": []
   },
@@ -49,7 +49,7 @@
     "url": "https://ieee-cas.org/",
     "source": "https://ieee-cas.org/",
     "confidence": "listing",
-    "last_checked": "2026-12-14T17:30:20+00:00",
+    "last_checked": "2026-12-18T08:21:01+00:00",
     "last_changed": "2026-09-26",
     "pinned": []
   },
@@ -139,7 +139,7 @@
     "url": "https://bcicts.org/",
     "source": "https://bcicts.org/",
     "confidence": "official-page",
-    "last_checked": "2026-12-14T17:30:20+00:00",
+    "last_checked": "2026-12-18T08:21:01+00:00",
     "last_changed": "2026-11-22",
     "pinned": []
   },
@@ -175,7 +175,7 @@
     "url": "https://2027.ieee-biocas.org/",
     "source": "https://2027.ieee-biocas.org/",
     "confidence": "manual",
-    "last_checked": "2026-12-10T16:54:40+00:00",
+    "last_checked": "2026-12-18T08:21:01+00:00",
     "last_changed": "2026-11-03",
     "pinned": []
   },
@@ -193,7 +193,7 @@
     "url": "https://ches.iacr.org/2027/",
     "source": "https://ches.iacr.org/2027/",
     "confidence": "official-page",
-    "last_checked": "2026-12-16T13:30:00+00:00",
+    "last_checked": "2026-12-18T08:21:01+00:00",
     "last_changed": "2026-11-03",
     "pinned": [
       "deadline"
@@ -231,7 +231,7 @@
     "url": "https://www.ieee-cicc.org/",
     "source": "https://www.ieee-cicc.org/",
     "confidence": "seed",
-    "last_checked": "2026-12-14T17:30:20+00:00",
+    "last_checked": "2026-12-18T08:21:01+00:00",
     "last_changed": "2026-09-26",
     "pinned": []
   },
@@ -305,7 +305,7 @@
     "url": "https://ieee-cas.org/",
     "source": null,
     "confidence": "unverified",
-    "last_checked": "2026-12-14T17:30:20+00:00",
+    "last_checked": "2026-12-18T08:21:01+00:00",
     "last_changed": "2026-11-21",
     "pinned": []
   },
@@ -323,7 +323,7 @@
     "url": "https://www.ieee-ecce.org/2027/",
     "source": "https://www.ieee-ecce.org/2027/call-for-papers/",
     "confidence": "official-page",
-    "last_checked": "2026-12-10T16:54:40+00:00",
+    "last_checked": "2026-12-18T08:21:01+00:00",
     "last_changed": "2026-11-03",
     "pinned": []
   },
@@ -341,7 +341,7 @@
     "url": "https://www.esserc2027.org/",
     "source": "https://www.esserc2027.org/",
     "confidence": "manual",
-    "last_checked": "2026-12-14T17:30:20+00:00",
+    "last_checked": "2026-12-18T08:21:01+00:00",
     "last_changed": "2026-11-03",
     "pinned": []
   },
@@ -359,7 +359,7 @@
     "url": "https://www.eumw.eu/",
     "source": "https://www.eumw.eu/",
     "confidence": "official-page",
-    "last_checked": "2026-12-10T16:54:40+00:00",
+    "last_checked": "2026-12-18T08:21:01+00:00",
     "last_changed": "2026-11-25",
     "pinned": []
   },
@@ -377,7 +377,7 @@
     "url": "https://www.glsvlsi.org/",
     "source": null,
     "confidence": "seed",
-    "last_checked": "2026-12-14T17:30:20+00:00",
+    "last_checked": "2026-12-18T08:21:01+00:00",
     "last_changed": "2026-09-26",
     "pinned": []
   },
@@ -431,7 +431,7 @@
     "url": "https://iccad.com/2027",
     "source": null,
     "confidence": "unverified",
-    "last_checked": "2026-12-14T17:30:20+00:00",
+    "last_checked": "2026-12-18T08:21:01+00:00",
     "last_changed": "2026-11-13",
     "pinned": []
   },
@@ -503,7 +503,7 @@
     "url": "https://ieee-cas.org/",
     "source": "https://ieee-cas.org/",
     "confidence": "listing",
-    "last_checked": "2026-12-14T17:30:20+00:00",
+    "last_checked": "2026-12-18T08:21:01+00:00",
     "last_changed": "2026-09-26",
     "pinned": []
   },
@@ -539,7 +539,7 @@
     "url": "https://ieee-cas.org/",
     "source": null,
     "confidence": "unverified",
-    "last_checked": "2026-12-14T17:30:20+00:00",
+    "last_checked": "2026-12-18T08:21:01+00:00",
     "last_changed": "2026-12-11",
     "pinned": []
   },
@@ -557,7 +557,7 @@
     "url": "https://www.ieee-icta.org/",
     "source": null,
     "confidence": "unverified",
-    "last_checked": "2026-12-14T17:30:20+00:00",
+    "last_checked": "2026-12-18T08:21:01+00:00",
     "last_changed": "2026-11-03",
     "pinned": []
   },
@@ -593,7 +593,7 @@
     "url": "https://www.ieee-iedm.org/",
     "source": "https://ieee-iedm.org/about/future-conferences/",
     "confidence": "manual",
-    "last_checked": "2026-12-14T17:30:20+00:00",
+    "last_checked": "2026-12-18T08:21:01+00:00",
     "last_changed": "2026-11-03",
     "pinned": []
   },
@@ -647,7 +647,7 @@
     "url": "https://ieee-cas.org/",
     "source": "https://ieee-cas.org/",
     "confidence": "seed",
-    "last_checked": "2026-12-14T17:30:20+00:00",
+    "last_checked": "2026-12-18T08:21:01+00:00",
     "last_changed": "2026-09-26",
     "pinned": []
   },
@@ -683,7 +683,7 @@
     "url": "https://ieee-cas.org/",
     "source": "https://ieee-cas.org/",
     "confidence": "listing",
-    "last_checked": "2026-12-14T17:30:20+00:00",
+    "last_checked": "2026-12-18T08:21:01+00:00",
     "last_changed": "2026-09-26",
     "pinned": []
   },
@@ -773,7 +773,7 @@
     "url": "https://ispsd2027.com/",
     "source": "https://ispsd2027.com/",
     "confidence": "official-page",
-    "last_checked": "2026-12-17T08:29:49+00:00",
+    "last_checked": "2026-12-18T08:21:01+00:00",
     "last_changed": "2026-12-14",
     "pinned": []
   },
@@ -863,7 +863,7 @@
     "url": "https://itctestweek.org/",
     "source": "https://itctestweek.org/",
     "confidence": "official-page",
-    "last_checked": "2026-12-10T16:54:40+00:00",
+    "last_checked": "2026-12-18T08:21:01+00:00",
     "last_changed": "2026-11-03",
     "pinned": [
       "deadline"
@@ -937,7 +937,7 @@
     "url": "https://ieee-newcas.org/2027",
     "source": "https://ieee-newcas.org/2027",
     "confidence": "listing",
-    "last_checked": "2026-12-10T16:54:40+00:00",
+    "last_checked": "2026-12-18T08:21:01+00:00",
     "last_changed": "2026-09-26",
     "pinned": []
   },
@@ -1027,7 +1027,7 @@
     "url": "https://rfic-ieee.org/",
     "source": "https://rfic-ieee.org/",
     "confidence": "official-page",
-    "last_checked": "2026-12-17T08:29:49+00:00",
+    "last_checked": "2026-12-18T08:21:01+00:00",
     "last_changed": "2026-09-26",
     "pinned": []
   },
@@ -1081,7 +1081,7 @@
     "url": "https://ieee-sensorsconference.org/2027",
     "source": "https://ieee-sensorsconference.org/2027/authors/call-for-papers",
     "confidence": "official-page",
-    "last_checked": "2026-12-10T16:54:40+00:00",
+    "last_checked": "2026-12-18T08:21:01+00:00",
     "last_changed": "2026-11-03",
     "pinned": []
   },
@@ -1099,7 +1099,7 @@
     "url": "https://www.smacd-conference.org/",
     "source": "https://www.smacd-conference.org/",
     "confidence": "official-page",
-    "last_checked": "2026-12-10T16:54:40+00:00",
+    "last_checked": "2026-12-18T08:21:01+00:00",
     "last_changed": "2026-11-03",
     "pinned": []
   },
@@ -1153,7 +1153,7 @@
     "url": "https://www.vlsisymposium.org/",
     "source": "https://www.vlsisymposium.org/",
     "confidence": "official-page",
-    "last_checked": "2026-12-10T16:54:40+00:00",
+    "last_checked": "2026-12-18T08:21:01+00:00",
     "last_changed": "2026-09-26",
     "pinned": []
   },
