@@ -528,5 +528,15 @@
     "new": "2026-12-23",
     "message": "ISPSD 2027 deadline extended to 23 Dec 2026 (was 16 Dec).",
     "source": "https://ispsd2027.com/"
+  },
+  {
+    "date": "2026-12-19",
+    "edition": "islped-2027",
+    "kind": "announced",
+    "field": "deadline",
+    "old": null,
+    "new": "2027-03-15",
+    "message": "ISLPED 2027 paper deadline announced: 15 Mar 2027.",
+    "source": "https://www.islped.org/2027/"
   }
 ]
