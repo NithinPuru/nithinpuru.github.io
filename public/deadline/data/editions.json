@@ -193,7 +193,7 @@
     "url": "https://ches.iacr.org/2027/",
     "source": "https://ches.iacr.org/2027/",
     "confidence": "official-page",
-    "last_checked": "2026-12-25T09:04:16+00:00",
+    "last_checked": "2026-12-26T08:42:56+00:00",
     "last_changed": "2026-11-03",
     "pinned": [
       "deadline"
@@ -249,7 +249,7 @@
     "url": "https://dac.com/2027/",
     "source": "https://dac.com/2027/program/research-manuscript-submissions",
     "confidence": "manual",
-    "last_checked": "2026-12-10T16:54:40+00:00",
+    "last_checked": "2026-12-26T08:42:56+00:00",
     "last_changed": "2026-11-03",
     "pinned": [
       "deadline"
@@ -701,7 +701,7 @@
     "url": "https://www.islped.org/2027/",
     "source": "https://www.islped.org/2027/",
     "confidence": "official-page",
-    "last_checked": "2026-12-19T07:57:50+00:00",
+    "last_checked": "2026-12-26T08:42:56+00:00",
     "last_changed": "2026-12-19",
     "pinned": []
   },
@@ -991,7 +991,7 @@
     "url": "https://events.tuni.fi/norcas/",
     "source": "https://events.tuni.fi/norcas/",
     "confidence": "official-page",
-    "last_checked": "2026-12-19T07:57:50+00:00",
+    "last_checked": "2026-12-26T08:42:56+00:00",
     "last_changed": "2026-11-19",
     "pinned": []
   },
@@ -1027,7 +1027,7 @@
     "url": "https://rfic-ieee.org/",
     "source": "https://rfic-ieee.org/",
     "confidence": "official-page",
-    "last_checked": "2026-12-25T09:04:16+00:00",
+    "last_checked": "2026-12-26T08:42:56+00:00",
     "last_changed": "2026-09-26",
     "pinned": []
   },
@@ -1153,7 +1153,7 @@
     "url": "https://www.vlsisymposium.org/",
     "source": "https://www.vlsisymposium.org/",
     "confidence": "official-page",
-    "last_checked": "2026-12-25T09:04:16+00:00",
+    "last_checked": "2026-12-26T08:42:56+00:00",
     "last_changed": "2026-09-26",
     "pinned": []
   },
@@ -1243,7 +1243,7 @@
     "url": "https://expo.itri.org.tw/2027VLSITSA",
     "source": null,
     "confidence": "unverified",
-    "last_checked": "2026-12-23T08:50:06+00:00",
+    "last_checked": "2026-12-26T08:42:56+00:00",
     "last_changed": "2026-11-03",
     "pinned": []
   },
