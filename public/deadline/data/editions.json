@@ -193,7 +193,7 @@
     "url": "https://ches.iacr.org/2027/",
     "source": "https://ches.iacr.org/2027/",
     "confidence": "official-page",
-    "last_checked": "2026-12-28T09:52:04+00:00",
+    "last_checked": "2026-12-29T09:40:19+00:00",
     "last_changed": "2026-11-03",
     "pinned": [
       "deadline"
@@ -213,7 +213,7 @@
     "url": "https://www.ieee-cicc.org/",
     "source": "https://www.ieee-cicc.org/2027-call-for-papers/",
     "confidence": "manual",
-    "last_checked": "2026-12-14T17:30:20+00:00",
+    "last_checked": "2026-12-29T09:40:19+00:00",
     "last_changed": "2026-09-26",
     "pinned": []
   },
@@ -1027,7 +1027,7 @@
     "url": "https://rfic-ieee.org/",
     "source": "https://rfic-ieee.org/",
     "confidence": "official-page",
-    "last_checked": "2026-12-28T09:52:04+00:00",
+    "last_checked": "2026-12-29T09:40:19+00:00",
     "last_changed": "2026-09-26",
     "pinned": []
   },
@@ -1153,7 +1153,7 @@
     "url": "https://www.vlsisymposium.org/",
     "source": "https://www.vlsisymposium.org/",
     "confidence": "official-page",
-    "last_checked": "2026-12-28T09:52:04+00:00",
+    "last_checked": "2026-12-29T09:40:19+00:00",
     "last_changed": "2026-09-26",
     "pinned": []
   },
@@ -1243,7 +1243,7 @@
     "url": "https://expo.itri.org.tw/2027VLSITSA",
     "source": null,
     "confidence": "unverified",
-    "last_checked": "2026-12-26T08:42:56+00:00",
+    "last_checked": "2026-12-29T09:40:19+00:00",
     "last_changed": "2026-11-03",
     "pinned": []
   },
