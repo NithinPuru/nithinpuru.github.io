@@ -568,5 +568,15 @@
     "new": "2027-09-29",
     "message": "VLSI-SoC 2027 end date announced: 29 Sep 2027.",
     "source": "https://vlsi-soc.com/"
+  },
+  {
+    "date": "2026-12-30",
+    "edition": "ches-2027",
+    "kind": "changed",
+    "field": "start",
+    "old": "2027-09-06",
+    "new": "2027-09-05",
+    "message": "CHES 2027 start date changed: 05 Sep 2027.",
+    "source": "https://ches.iacr.org/2027/"
   }
 ]
