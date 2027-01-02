@@ -62,6 +62,24 @@ def clean(v):
     return None if math.isnan(f) or math.isinf(f) else f
 
 
+def weekly_monday(s):
+    """Date every weekly bar by the Monday of its week, so all series share one grid.
+
+    Yahoo anchors weekly bars on the weekday the requested period starts on (from
+    2027-01-01 a 10y period starts on a Sunday, so every bar was dated Sunday) and
+    adds a partial bar for the current week dated today. Mon-Fri go back to their
+    week's Monday, Sat/Sun forward to the next one; the latest bar of a week wins.
+    """
+    idx = pd.DatetimeIndex(s.index)
+    if idx.tz is not None:
+        idx = idx.tz_localize(None)
+    idx = idx.normalize()
+    wd = pd.Series(idx.weekday, index=idx)
+    shift = wd.where(wd < 5, wd - 7)          # Sat -> -2 (i.e. +2), Sun -> -1 (i.e. +1)
+    s = pd.Series(s.values, index=idx - pd.to_timedelta(shift.values, unit="D"))
+    return s[~s.index.duplicated(keep="last")].sort_index()
+
+
 def ratio(num, den):
     num, den = clean(num), clean(den)
     return num / den if num is not None and den else None
@@ -214,7 +232,7 @@ def px(v):
 def write_json(path, obj):
     tmp = path + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
-        json.dump(obj, f, separators=(",", ":"))
+        json.dump(obj, f, separators=(",", ":"), allow_nan=False)
     os.replace(tmp, path)
 
 
@@ -285,13 +303,19 @@ def main():
     result, fresh, stale, failed = {}, [], [], []
 
     for t in tickers:
-        if t in hist:
-            s = hist[t]
-            tail = s.tail(104).values
+        raw = hist.get(t)
+        s = raw
+        if s is not None:
+            s = weekly_monday(s)
+            s = s.asfreq("W-MON").ffill() if len(s) > 1 else s
+            if s.isna().any() or len(s) < 10:   # never write NaN: treat as a failed fetch
+                print(f"  BAD   {t}: gaps after aligning to Mondays")
+                s = None
+        if s is not None:
+            tail = raw.tail(104).values
             flat = float((tail[1:] == tail[:-1]).mean()) if len(tail) > 1 else 0.0
             # Forward-fill internal gaps (illiquid OTC weeks) so every series
             # sits on the same weekly grid and benchmark alignment stays exact.
-            s = s[~s.index.duplicated(keep="last")].asfreq("W-MON").ffill() if len(s) > 1 else s
             fund = fetch_fund(t) or (prev_t.get(t) or {}).get("fund") or {}
             earn = fetch_earnings(t) if t not in EXTRA else []
             if earn is None:  # fetch failed: keep what we had
@@ -308,7 +332,7 @@ def main():
             fresh.append(t)
             warn = f"  WARN illiquid: {flat:.0%} flat weeks" if flat > FLAT_WARN else ""
             print(f"  ok    {t:9s} {len(s)} wks{warn}")
-        elif t in prev_t and prev_t[t].get("closes"):
+        elif t in prev_t and prev_t[t].get("closes") and all(isinstance(c, (int, float)) and math.isfinite(c) for c in prev_t[t]["closes"]):
             result[t] = {**prev_t[t], "stale": True}
             stale.append(t)
             print(f"  STALE {t} (kept previous)")
@@ -358,7 +382,7 @@ def main():
     # Write atomically so a crash mid-write can never leave a truncated file.
     tmp = out_path + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
-        json.dump(payload, f, separators=(",", ":"))
+        json.dump(payload, f, separators=(",", ":"), allow_nan=False)
     os.replace(tmp, out_path)
     print(f"Saved {out_path} ({os.path.getsize(out_path) / 1024:.0f} KB)")
 
